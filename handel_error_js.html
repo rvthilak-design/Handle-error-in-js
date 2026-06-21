@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Error Handling in JS</title>
+        <style>
+            input[type="text"] {
+                padding: 10px 15px;       
+                font-size: 16px;          
+                width: 250px;             
+                border: 2px solid #ccc;   
+                border-radius: 6px;       
+                outline: none;            
+            }
+
+            input[type="text"]:focus {
+                border-color: #007bff;    
+            }
+          
+            button {
+                padding: 12px 24px;       
+                font-size: 16px;          
+                cursor: pointer;          
+                border-radius: 6px;       
+                border: 1px solid #333;
+                background-color: #333;
+                color: white;
+                margin-left: 5px;         
+            }
+            
+            button:hover {
+                background-color: #555;   
+            }
+          
+            p {
+                font-family: Arial, sans-serif;
+                margin-top: 10px;
+                font-size: 15px;
+            }
+
+            .error-style {
+                color: #ff0000;          
+                font-weight: 900;        
+                letter-spacing: 0.5px; 
+            }
+
+            .success-style {
+                color: #008000;        
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>JavaScript Error Handling</h2>
+
+        <!-- Input Box 1: Number Verification -->
+        <h3>1. Number Box</h3>
+        <input type="text" id="userInput" placeholder="Enter a number">
+        <button onclick="checkNumber()">Submit Number</button>
+        <p id="message"></p>
+
+        <br>
+
+        <!-- Input Box 2: Alphabet Verification -->
+        <h3>2. Alphabet Box</h3>
+        <input type="text" id="wordInput" placeholder="Enter an alphabet word">
+        <button onclick="checkAlphabet()">Submit Alphabet</button>
+        <p id="alphaMessage"></p>
+
+        <script>
+            function checkNumber() {
+                let message = document.getElementById("message");
+                let input = document.getElementById("userInput").value;
+
+                message.innerHTML = "";
+                message.className = ""; // Reset styling class
+
+                try {
+                    if (input === "") {
+                        throw "Input cannot be empty!";
+                    }
+
+                    if (isNaN(input)) {
+                        throw "Please enter a valid number!";
+                    }
+
+                    message.innerHTML = "valid input: " + input;
+                    message.className = "success-style"; // Apply green success style
+                }
+                catch(error) {
+                    message.innerHTML = "Error: " + error;
+                    message.className = "error-style"; // Apply bold red error style
+                }
+            }
+
+            // --- 2. Alphabet Verification Function ---
+            function checkAlphabet() {
+                let alphaMessage = document.getElementById("alphaMessage");
+                let wordInput = document.getElementById("wordInput").value;
+
+                alphaMessage.innerHTML = "";
+                alphaMessage.className = ""; // Reset styling class
+
+                try {
+                    if (wordInput === "") {
+                        throw "Input cannot be empty!";
+                    }
+
+                    // Checks if the input contains numbers instead of letters
+                    if (!isNaN(wordInput)) {
+                        throw "Please enter a valid alphabet word, not a number!";
+                    }
+
+                    alphaMessage.innerHTML = "valid input: " + wordInput;
+                    alphaMessage.className = "success-style"; // Apply green success style
+                }
+                catch(error) {
+                    alphaMessage.innerHTML = "Error: " + error;
+                    alphaMessage.className = "error-style"; // Apply bold red error style
+                }
+            }
+        </script>
+    </body>
+</html>
